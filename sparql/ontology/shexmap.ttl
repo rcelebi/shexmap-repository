@@ -166,3 +166,103 @@ shexmap:mappedShapes a owl:DatatypeProperty ;
 shexmap:coveragePercent a owl:DatatypeProperty ;
     rdfs:domain shexmap:CoverageReport ;
     rdfs:range xsd:decimal .
+
+# ─── Ontology Schema classes ──────────────────────────────────────────────────
+
+shexmap:OntologySchema a owl:Class ;
+    rdfs:label "Ontology Schema" ;
+    rdfs:comment "A user-defined schema composed of classes and properties, each optionally mapped to concepts in an upper-level ontology." .
+
+shexmap:OntologyClass a owl:Class ;
+    rdfs:label "Ontology Class" ;
+    rdfs:comment "A class definition within an OntologySchema, optionally aligned to a concept in an upper-level ontology." .
+
+shexmap:OntologyProperty a owl:Class ;
+    rdfs:label "Ontology Property" ;
+    rdfs:comment "A property definition within an OntologySchema, optionally aligned to a concept in an upper-level ontology." .
+
+# ─── OntologySchema properties ────────────────────────────────────────────────
+
+shexmap:hasClass a owl:ObjectProperty ;
+    rdfs:label "has class" ;
+    rdfs:comment "Links an OntologySchema to one of its OntologyClass definitions." ;
+    rdfs:domain shexmap:OntologySchema ;
+    rdfs:range shexmap:OntologyClass .
+
+shexmap:hasOntologyProperty a owl:ObjectProperty ;
+    rdfs:label "has ontology property" ;
+    rdfs:comment "Links an OntologySchema to one of its OntologyProperty definitions." ;
+    rdfs:domain shexmap:OntologySchema ;
+    rdfs:range shexmap:OntologyProperty .
+
+shexmap:upperOntologyIri a owl:DatatypeProperty ;
+    rdfs:label "upper ontology IRI" ;
+    rdfs:comment "The IRI of the upper-level ontology that classes/properties in this schema are mapped against (e.g. https://w3id.org/sulo/)." ;
+    rdfs:domain shexmap:OntologySchema ;
+    rdfs:range xsd:anyURI .
+
+# ─── OntologyClass properties ────────────────────────────────────────────────
+
+shexmap:mapsToConcept a owl:ObjectProperty ;
+    rdfs:label "maps to concept" ;
+    rdfs:comment "Aligns an OntologyClass or OntologyProperty to a concept IRI in an upper-level ontology." .
+
+shexmap:classOrder a owl:DatatypeProperty ;
+    rdfs:label "class order" ;
+    rdfs:comment "Integer display order of the class within its schema." ;
+    rdfs:domain shexmap:OntologyClass ;
+    rdfs:range xsd:integer .
+
+# Note: OntologyClass and OntologyProperty use dct:identifier for their machine-readable
+# name (e.g. "Patient"), rdfs:label for a human-readable label, and dct:description
+# for a longer description — these are standard Dublin Core / RDFS terms.
+
+# ─── OntologyProperty properties ─────────────────────────────────────────────
+
+shexmap:propertyType a owl:DatatypeProperty ;
+    rdfs:label "property type" ;
+    rdfs:comment "Whether the property is an object property ('object') or datatype property ('datatype')." ;
+    rdfs:domain shexmap:OntologyProperty ;
+    rdfs:range xsd:string .
+
+shexmap:domainClass a owl:ObjectProperty ;
+    rdfs:label "domain class" ;
+    rdfs:comment "The OntologyClass that is the domain of this property." ;
+    rdfs:domain shexmap:OntologyProperty ;
+    rdfs:range shexmap:OntologyClass .
+
+shexmap:rangeClassIri a owl:DatatypeProperty ;
+    rdfs:label "range class IRI" ;
+    rdfs:comment "The IRI of the range class (OntologyClass or XSD datatype) for this property." ;
+    rdfs:domain shexmap:OntologyProperty ;
+    rdfs:range xsd:anyURI .
+
+shexmap:isRequired a owl:DatatypeProperty ;
+    rdfs:label "is required" ;
+    rdfs:comment "Whether this property is required (true) or optional (false)." ;
+    rdfs:domain shexmap:OntologyProperty ;
+    rdfs:range xsd:boolean .
+
+shexmap:propertyOrder a owl:DatatypeProperty ;
+    rdfs:label "property order" ;
+    rdfs:comment "Integer display order of the property within its schema." ;
+    rdfs:domain shexmap:OntologyProperty ;
+    rdfs:range xsd:integer .
+
+shexmap:mappingPattern a owl:DatatypeProperty ;
+    rdfs:label "mapping pattern" ;
+    rdfs:comment "A JSON array of triple templates {subject,predicate,object} forming the mapping chain for this property." ;
+    rdfs:domain shexmap:OntologyProperty ;
+    rdfs:range xsd:string .
+
+shexmap:regexPattern a owl:DatatypeProperty ;
+    rdfs:label "regex pattern" ;
+    rdfs:comment "Optional ShExMap regex expression (with named capture groups) for extracting multiple variables from a single property value, e.g. (?<family>[a-zA-Z]+), (?<given>[a-zA-Z]+). Groups become ShExMap variables in the generated %Map:{ regex(/.../)} annotation." ;
+    rdfs:domain shexmap:OntologyProperty ;
+    rdfs:range xsd:string .
+
+shexmap:regexVariable a owl:DatatypeProperty ;
+    rdfs:label "regex variable" ;
+    rdfs:comment "The ShExMap variable name (without '?') that the regex result is bound to, e.g. 'fullName'. Generates %Map:{ ?fullName . regex(/.../)} }." ;
+    rdfs:domain shexmap:OntologyProperty ;
+    rdfs:range xsd:string .

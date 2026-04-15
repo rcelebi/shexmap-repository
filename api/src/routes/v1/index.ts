@@ -7,6 +7,7 @@ import authRoutes from './auth.js';
 import pairingsRoutes from './pairings.js';
 import schemasRoutes from './schemas.js';
 import validateRoutes from './validate.js';
+import ontologyRoutes from './ontology.js';
 
 const v1Routes: FastifyPluginAsync = async (fastify) => {
   await fastify.register(healthRoute);
@@ -16,7 +17,8 @@ const v1Routes: FastifyPluginAsync = async (fastify) => {
   await fastify.register(coverageRoutes, { prefix: '/coverage' });
   await fastify.register(usersRoutes, { prefix: '/users' });
   await fastify.register(authRoutes, { prefix: '/auth' });
-await fastify.register(validateRoutes, { prefix: '/validate' });
+  await fastify.register(validateRoutes, { prefix: '/validate' });
+  await fastify.register(ontologyRoutes, { prefix: '/ontology-schemas' });
 };
 
 export default v1Routes;

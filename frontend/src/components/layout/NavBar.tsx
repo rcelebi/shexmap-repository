@@ -4,6 +4,7 @@ import { useAuthStore } from '../../store/authStore.js';
 const NAV_LINKS = [
   { to: '/browse', label: 'Browse' },
   { to: '/pairings/create', label: 'Create' },
+  { to: '/ontology', label: 'Schema' },
   // { to: '/coverage', label: 'Coverage' },
   { to: '/query', label: 'SPARQL' },
 ];

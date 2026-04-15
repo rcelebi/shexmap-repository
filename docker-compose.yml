@@ -56,7 +56,7 @@ services:
   qlever:
     image: adfreiburg/qlever:latest
     entrypoint: ["sh", "-c",
-      "qlever start --name shexmap --description 'ShExMap Repository' --port 7001 --system native --run-in-foreground --access-token \"${QLEVER_ACCESS_TOKEN:-shexmap-dev-token}\""
+      "qlever-server -i shexmap -j 8 -p 7001 -m 5G -c 2G -e 1G -k 200 -s 30s -a \"${QLEVER_ACCESS_TOKEN:-shexmap-dev-token}\""
     ]
     volumes:
       - qlever-data:/data          # index built by qlever-init

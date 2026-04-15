@@ -10,6 +10,7 @@ import SparqlPage from './pages/SparqlPage.js';
 import DashboardPage from './pages/DashboardPage.js';
 import ValidatePage from './pages/ValidatePage.js';
 import CreatePairingPage from './pages/CreatePairingPage.js';
+import OntologyBuilderPage from './pages/OntologyBuilderPage.js';
 import NotFoundPage from './pages/NotFoundPage.js';
 
 export default function App() {
@@ -26,6 +27,8 @@ export default function App() {
         <Route path="/validate" element={<ValidatePage />} />
         <Route path="/pairings/create" element={<CreatePairingPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/ontology" element={<OntologyBuilderPage />} />
+        <Route path="/ontology/:id" element={<OntologyBuilderPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </AppShell>
